@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Professional Fonts dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-gray-700;
+  }
+
+  body {
+    @apply bg-board-dark text-white antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-board-navy;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-board-blue rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-board-accent;
+  }
+}
+
+/* Custom Components */
+@layer components {
+
+  /* Flight Board Container */
+  .board-container {
+    @apply min-h-screen bg-gradient-to-br from-board-dark via-board-navy to-board-dark p-8;
+  }
+
+  /* Board Header - Seperti Display Bandara Asli */
+  .board-header {
+    @apply bg-gradient-to-r from-board-navy to-board-blue border-b-4 border-board-accent shadow-board rounded-lg mb-8 p-6 backdrop-blur-sm bg-opacity-90;
+  }
+
+  /* Flight Row - Animated & Interactive */
+  .flight-row {
+    @apply bg-board-navy border border-board-blue rounded-lg mb-3 p-4 hover:bg-board-blue hover:border-board-accent transition-all duration-300 ease-in-out transform hover:scale-[1.02] hover:shadow-glow-blue cursor-pointer;
+  }
+
+  /* Status Badge - Dengan Glow Effect */
+  .status-badge {
+    @apply px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wider shadow-lg transition-all duration-300;
+  }
+
+  .status-scheduled {
+    @apply bg-flight-scheduled/20 text-flight-scheduled border-2 border-flight-scheduled;
+  }
+
+  .status-boarding {
+    @apply bg-flight-boarding/20 text-flight-boarding border-2 border-flight-boarding shadow-glow-green animate-pulse-slow;
+  }
+
+  .status-delayed {
+    @apply bg-flight-delayed/20 text-flight-delayed border-2 border-flight-delayed shadow-glow-red animate-blink;
+  }
+
+  .status-departed {
+    @apply bg-flight-departed/20 text-flight-departed border-2 border-flight-departed;
+  }
+
+  .status-cancelled {
+    @apply bg-flight-cancelled/20 text-flight-cancelled border-2 border-flight-cancelled line-through opacity-75;
+  }
+
+  .status-landed {
+    @apply bg-flight-landed/20 text-flight-landed border-2 border-flight-landed;
+  }
+
+  .status-check-in {
+    @apply bg-flight-scheduled/20 text-flight-scheduled border-2 border-flight-scheduled;
+  }
+
+  .status-gate-closed {
+    @apply bg-flight-delayed/20 text-flight-delayed border-2 border-flight-delayed;
+  }
+
+  /* Admin Sidebar */
+  .admin-sidebar {
+    @apply fixed left-0 top-0 h-full w-64 bg-admin-sidebar border-r border-gray-700 shadow-2xl z-50 transform transition-transform duration-300;
+  }
+
+  .admin-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 mx-2 rounded-lg text-gray-300 hover:bg-admin-hover hover:text-white transition-all duration-200 cursor-pointer font-medium;
+  }
+
+  .admin-nav-item.active {
+    @apply bg-admin-accent text-white shadow-lg;
+  }
+
+  /* Card Styles untuk Admin */
+  .admin-card {
+    @apply bg-board-navy rounded-xl shadow-card border border-board-blue p-6 hover:shadow-xl transition-shadow duration-300;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-board-accent text-white rounded-lg font-semibold shadow-lg hover:bg-blue-600 transform hover:scale-105 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-success {
+    @apply px-6 py-3 bg-flight-boarding text-white rounded-lg font-semibold shadow-lg hover:bg-green-600 transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-flight-delayed text-white rounded-lg font-semibold shadow-lg hover:bg-red-600 transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-gray-600 text-white rounded-lg font-semibold shadow-lg hover:bg-gray-700 transform hover:scale-105 transition-all duration-200;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 bg-board-navy border-2 border-board-blue rounded-lg text-white placeholder-gray-500 focus:border-board-accent focus:ring-2 focus:ring-board-accent/50 transition-all duration-200 outline-none;
+  }
+
+  /* Table Styles untuk Admin */
+  .admin-table {
+    @apply w-full border-collapse bg-board-navy rounded-lg overflow-hidden;
+  }
+
+  .admin-table thead {
+    @apply bg-board-blue text-left;
+  }
+
+  .admin-table th {
+    @apply px-6 py-4 font-semibold text-gray-300 uppercase tracking-wider text-sm;
+  }
+
+  .admin-table td {
+    @apply px-6 py-4 border-t border-board-blue;
+  }
+
+  .admin-table tbody tr {
+    @apply hover:bg-board-blue transition-colors duration-150;
+  }
+
+  /* Modal/Dialog */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/70 backdrop-blur-sm z-40 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-board-navy rounded-2xl shadow-2xl border border-board-blue max-w-2xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-300;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply w-8 h-8 border-4 border-board-accent border-t-transparent rounded-full animate-spin;
+  }
+
+  /* Airline Logo Container */
+  .airline-logo {
+    @apply w-16 h-16 rounded-full bg-white p-2 shadow-lg object-contain;
+  }
+
+  /* Digital Clock Display */
+  .digital-clock {
+    @apply font-mono text-board-lg font-bold text-board-accent tabular-nums tracking-wider;
+  }
+
+  /* Flight Number Display */
+  .flight-number {
+    @apply font-mono font-bold text-xl tracking-wider text-white/90;
+  }
+
+  /* Gate Display - Large & Bold */
+  .gate-display {
+    @apply font-display text-4xl font-black text-board-accent drop-shadow-lg;
+  }
+}
+
+/* Utilities */
+@layer utilities {
+
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  /* Neon Border */
+  .neon-border {
+    box-shadow: 0 0 5px currentColor,
+      0 0 10px currentColor,
+      inset 0 0 5px currentColor;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animations untuk Smooth Transitions */
+.fade-enter {
+  opacity: 0;
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms;
+}
+
+.fade-exit {
+  opacity: 1;
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}

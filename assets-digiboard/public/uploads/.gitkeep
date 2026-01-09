@@ -1,0 +1,2 @@
+# This directory is used for user uploads
+# Files here will be synced via Docker shared volumes

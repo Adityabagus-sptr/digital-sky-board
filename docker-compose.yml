@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # 1. MySQL Database
+  db-digiboard:
+    image: mysql:8.0
+    container_name: db-digiboard
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: digital_sky_board
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: laravel_user
+      MYSQL_PASSWORD: laravel_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db-digiboard/data:/var/lib/mysql
+    networks:
+      - digiboard-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. PHPMyAdmin (Database Management - Development Only)
+  phpmyadmin-digiboard:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin-digiboard
+    restart: unless-stopped
+    profiles: [ "dev" ] # 👈 Hanya aktif di development mode
+    environment:
+      PMA_HOST: db-digiboard
+      PMA_PORT: 3306
+      PMA_USER: laravel_user
+      PMA_PASSWORD: laravel_password
+      MYSQL_ROOT_PASSWORD: root_password
+      UPLOAD_LIMIT: 100M
+    ports:
+      - "8081:80"
+    depends_on:
+      db-digiboard:
+        condition: service_healthy
+    networks:
+      - digiboard-network
+
+  # 3. Laravel API
+  api-digiboard:
+    build:
+      context: ./api-digiboard
+      dockerfile: Dockerfile
+    container_name: api-digiboard
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      DB_HOST: db-digiboard
+      DB_DATABASE: digital_sky_board
+      DB_USERNAME: laravel_user
+      DB_PASSWORD: laravel_password
+      ASSETS_URL: http://assets-digiboard:8080
+    ports:
+      - "8000:80"
+    volumes:
+      - ./api-digiboard:/var/www
+      - ./api-digiboard/nginx/default.conf:/etc/nginx/sites-available/default
+      - shared-uploads:/var/www/storage/app/public/uploads
+    depends_on:
+      db-digiboard:
+        condition: service_healthy
+    networks:
+      - digiboard-network
+
+  # 4. Next.js Frontend
+  ui-digiboard:
+    build:
+      context: ./ui-digiboard
+      dockerfile: Dockerfile
+    container_name: ui-digiboard
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      NEXT_PUBLIC_ASSETS_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./ui-digiboard:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - api-digiboard
+    networks:
+      - digiboard-network
+
+  # 5. Assets Static Server
+  assets-digiboard:
+    build:
+      context: ./assets-digiboard
+      dockerfile: Dockerfile
+    container_name: assets-digiboard
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./assets-digiboard/public:/usr/share/nginx/html
+      - shared-uploads:/usr/share/nginx/html/uploads
+    networks:
+      - digiboard-network
+
+networks:
+  digiboard-network:
+    driver: bridge
+
+volumes:
+  shared-uploads:
